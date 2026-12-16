@@ -1,7 +1,5 @@
 # Java Technical Guide and Interview Questions
 
-A practical reference covering core Java concepts, followed by interview questions with answers, from fundamentals to advanced topics.
-
 ## Part 1: Technical Guide
 
 ## 1. Java Fundamentals
@@ -433,37 +431,3 @@ Observe heap usage trending upward after full GCs, capture a heap dump, and use 
 **Q56. How would you design a thread-safe cache with expiry?**
 Use `ConcurrentHashMap` to store entries with timestamps, use `computeIfAbsent` for atomic loading, and evict via a scheduled executor or lazily on access. In production, prefer a proven library such as Caffeine, which offers size limits, expiry, and statistics.
 
-## Coding Questions to Practice
-
-- Reverse a string and check whether it is a palindrome.
-- Find the first non-repeating character in a string.
-- Detect a cycle in a linked list (Floyd's algorithm).
-- Implement an LRU cache using `LinkedHashMap` (override `removeEldestEntry`).
-- Producer-consumer with `BlockingQueue`.
-- Group a list of employees by department and compute the average salary using streams.
-- Implement a custom immutable class with a mutable `Date` field.
-- Print odd and even numbers alternately using two threads.
-
-Example: LRU cache
-
-```java
-class LRUCache<K, V> extends LinkedHashMap<K, V> {
-    private final int capacity;
-    LRUCache(int capacity) {
-        super(capacity, 0.75f, true); // access order
-        this.capacity = capacity;
-    }
-    @Override
-    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
-        return size() > capacity;
-    }
-}
-```
-
-## Preparation Tips
-
-- Be able to explain concepts in your own words and back them with a short code example.
-- For experienced roles, expect depth on concurrency, JVM tuning, system design, and trade-offs.
-- Know your own projects thoroughly: architecture, bottlenecks you solved, and decisions you'd change.
-- Practice writing code without an IDE, and talk through your reasoning aloud.
-- Check which Java LTS version (17 or 21) the target company uses and review its features.
